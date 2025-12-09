@@ -1,0 +1,57 @@
+---
+title: "Project 01: Tokyo Vertical Exploration"
+date: "2025-05-15"
+summary: "An engineering approach to analyzing Tokyo's elevation changes and their impact on heart rate."
+itinerary_id: "tokyo-v1"
+location:
+  latitude: 35.6895
+  longitude: 139.6917
+---
+
+# Introduction
+
+In this experiment, we traverse the verticality of Tokyo, from the subway depths of **Roppongi** to the radio towers of **Minato**.
+
+## Hypothesis
+
+> Elevation gain is directly correlated to "Perceived Adventure Value" (PAV).
+
+## Methodology
+
+We utilized the standard **Travel Lab Protocol v1**:
+1. Continuous GPS tracking (1Hz)
+2. Heart Rate Monitoring via Apple Watch
+3. Ambient Noise Sampling
+
+<ScrollTrigger camera={{ longitude: 139.7454, latitude: 35.6586, zoom: 15, pitch: 60, bearing: -20 }} id="step-1">
+### Step 1: Tokyo Tower (Base)
+Starting ascent at 20m elevation.
+</ScrollTrigger>
+
+<TripDashboard stats={[
+  { name: 'ELEV', value: 333, unit: 'm' },
+  { name: 'HR', value: 110, unit: 'bpm' },
+  { name: 'COST', value: 5000, unit: 'JPY' },
+]} />
+
+<ScrollTrigger camera={{ longitude: 139.7006, latitude: 35.6591, zoom: 16, pitch: 45, bearing: 90 }} id="step-2">
+### Step 2: Shibuya Crossing (Chaos)
+Navigating the scramble.
+</ScrollTrigger>
+
+## Analysis
+
+The data shows spikes in heart rate not just during physical ascent, but during *financial transactions* (e.g., ticket purchasing).
+
+```typescript
+// Sample data point
+const point = {
+  elevation: 333,
+  cost: 2000,
+  hr: 120
+};
+```
+
+## Conclusion
+
+Vertical travel is expensive, both metabolically and financially.

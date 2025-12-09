@@ -1,26 +1,60 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* =========================================
+     Travel Laboratory Design System (Tokens)
+     ========================================= */
+
+  /* Colors */
+  --lab-bg: #0a0a0a;          /* Main Background (Deep Dark) */
+  --lab-grid: #1f2937;        /* Grid Lines */
+  --lab-panel: rgba(10, 10, 10, 0.9); /* Panel Background */
+  
+  --lab-cyan: #06b6d4;        /* Primary Accent (Data/Tech) */
+  --lab-amber: #f59e0b;       /* Secondary Accent (Warning/Hilite) */
+  --lab-text-main: #e5e7eb;   /* Main Text */
+  --lab-text-sub: #9ca3af;    /* Sub Text (Mono mostly) */
+
+  /* Fonts */
+  /* Note: Ensure fonts are loaded in layout.tsx */
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+  
+  /* Borders */
+  --lab-border-width: 1px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Prose Overrides for Lab Aesthetic */
+@theme {
+  --color-lab-cyan: #06b6d4;
+  --color-lab-bg: #0a0a0a;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* v4 custom utilities or standard CSS for typography override */
+.prose-cyan {
+  --tw-prose-body: var(--lab-text-main);
+  --tw-prose-headings: var(--lab-text-main);
+  --tw-prose-links: var(--lab-cyan);
+  --tw-prose-code: var(--lab-cyan);
+  --tw-prose-pre-bg: var(--lab-panel);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--lab-bg);
+  color: var(--lab-text-main);
+  font-family: var(--font-sans);
+}
+
+/* Utility Class for Grid Background */
+.lab-grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, var(--lab-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lab-grid) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* Typography Utilities */
+.font-lab-mono {
+  font-family: var(--font-mono);
 }
